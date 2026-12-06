@@ -50,12 +50,12 @@
      подписи «Было / Стало» с явными цветами под свою сторону, точки прогресса кликабельные якоря */
   .chrome__line, .chrome__labels, .chrome__ticks { position: fixed; top: 0; left: var(--dx); z-index: 30; }
   .chrome__line { height: 100svh; width: 1px; margin-left: -0.5px; background: #848d89; mix-blend-mode: difference; pointer-events: none; }
-  .chrome__labels { top: 1.1rem; transform: translateX(-50%); display: flex; gap: 1.6rem; white-space: nowrap; pointer-events: none;
+  .chrome__labels { top: 4.5rem; transform: translateX(-50%); display: flex; gap: 1.6rem; white-space: nowrap; pointer-events: none;
     font-size: var(--v-t-xs); font-weight: 600; letter-spacing: var(--v-track-wide); text-transform: uppercase; transition: opacity .3s var(--v-ease-out); }
   .chrome__labels span { width: 4.2rem; }
   .chrome__labels span:first-child { text-align: right; color: #eef1ef; text-shadow: 0 1px 3px rgb(0 0 0 / .45); }
   .chrome__labels span:last-child { color: #171b1a; }
-  .chrome__ticks { top: 2.7rem; transform: translateX(-50%); display: flex; flex-direction: column; gap: 0; transition: opacity .3s var(--v-ease-out); }
+  .chrome__ticks { top: 6.1rem; transform: translateX(-50%); display: flex; flex-direction: column; gap: 0; transition: opacity .3s var(--v-ease-out); }
   .chrome__ticks a { position: relative; display: block; width: 24px; height: 22px; }
   .chrome__ticks a::before { content: ""; position: absolute; left: 9px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: rgb(132 141 137 / .55); box-shadow: 0 0 0 2px rgb(238 240 238 / .35);
     transition: background-color .3s var(--v-ease-out), transform .3s var(--v-ease-out); }
@@ -76,6 +76,45 @@
     .sticky-cta .v-btn { box-shadow: var(--v-e2); }
     .sticky-cta.is-hidden { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
   }
+
+  /* ---- шапка: название, меню, телефон, «Заказать», бургер ----------------- */
+  /* светлая полупрозрачная плашка с блюром: читается и над тёмной полосой «было», и над светлой */
+  .v-page { --topbar-h: 3.5rem; }
+  .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; min-height: var(--topbar-h); display: flex; align-items: center; gap: var(--v-5);
+    padding: .35rem var(--v-gutter); background: rgb(238 240 238 / .86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--v-hair); }
+  .topbar__logo { flex: none; font-family: var(--v-font-display); font-weight: 700; font-size: var(--v-t-lg); letter-spacing: var(--v-track-normal); color: var(--v-ink); text-decoration: none; white-space: nowrap; }
+  .topbar__logo em { color: var(--v-accent); font-style: normal; }
+  .topbar__nav { display: flex; gap: var(--v-5); margin-left: auto; }
+  .topbar__nav a { color: var(--v-ink-soft); font-size: var(--v-t-sm); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  @media (hover: hover) and (pointer: fine) { .topbar__nav a:hover { color: var(--v-ink); } }
+  .topbar__tel { font-family: var(--v-font-display); font-weight: 600; color: var(--v-ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .topbar__cta { flex: none; padding: .5em 1.3em; white-space: nowrap; }
+  .topbar__burger { flex: none; display: none; width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; position: relative; }
+  .topbar__burger::before, .topbar__burger span, .topbar__burger::after { content: ""; position: absolute; left: 11px; right: 11px; height: 2px; border-radius: 1px; background: var(--v-ink);
+    transition: transform .25s var(--v-ease-out), opacity .2s var(--v-ease-out); }
+  .topbar__burger::before { top: 15px; } .topbar__burger span { top: 21px; } .topbar__burger::after { top: 27px; }
+  .topbar__burger.is-open::before { transform: translateY(6px) rotate(45deg); }
+  .topbar__burger.is-open span { opacity: 0; }
+  .topbar__burger.is-open::after { transform: translateY(-6px) rotate(-45deg); }
+  /* выпадашка бургера: ссылки крупно, телефон, кнопка */
+  .topbar__drop { position: fixed; top: var(--topbar-h); left: 0; right: 0; z-index: 39; display: none; flex-direction: column;
+    padding: var(--v-2) var(--v-gutter) calc(var(--v-4) + env(safe-area-inset-bottom)); background: var(--v-surface); border-bottom: 1px solid var(--v-hair); box-shadow: var(--v-e2); }
+  .topbar__drop.is-open { display: flex; }
+  .topbar__drop a { display: flex; align-items: center; min-height: 44px; font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-lg); letter-spacing: var(--v-track-normal);
+    color: var(--v-ink); text-decoration: none; border-top: 1px solid var(--v-hair); }
+  .topbar__drop a:first-child { border-top: 0; }
+  .topbar__drop a.is-tel { color: var(--v-accent); }
+  .topbar__drop .v-btn { justify-content: center; margin-top: var(--v-3); }
+  @media (max-width: 860px) {
+    .topbar { gap: var(--v-2); }
+    .topbar__logo { font-size: var(--v-t-base); }
+    .topbar__cta { padding: .5em 1em; }
+    .topbar__nav, .topbar__tel { display: none; }
+    .topbar__burger { display: block; }
+    .topbar__cta { margin-left: auto; }
+  }
+  /* якоря не прячутся под шапку */
+  .v-page section[id] { scroll-margin-top: calc(var(--topbar-h) + .5rem); }
 
   /* ---- hero: оффер на полном экране, комната «становится отремонтированной» -- */
   /* фон на весь экран – комната «стало»; поверх слева полоса «было» той же комнаты, обрезанная по --hx.
@@ -106,7 +145,7 @@
   .hero__hint { font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 30ch; }
   @media (max-width: 860px) {
     /* полоса «было» те же 42% слева, оффер внизу на светлой полосе на всю ширину */
-    .hero .hero__before .hero__was { bottom: auto; top: clamp(1.2rem, 4svh, 2.4rem); max-width: 12ch; font-size: var(--v-t-xs);
+    .hero .hero__before .hero__was { bottom: auto; top: calc(var(--topbar-h) + clamp(1rem, 3svh, 1.8rem)); max-width: 12ch; font-size: var(--v-t-xs);
       opacity: clamp(0, calc((var(--hxn) - 24) / 10), 1); }
     .hero__scrim { -webkit-mask-image: none; mask-image: none;
       background: linear-gradient(to top, rgb(var(--s) / .94) 0%, rgb(var(--s) / .9) 42%, rgb(var(--s) / .6) 60%, transparent 76%); }
@@ -236,7 +275,7 @@
     .fin__before .fin__img { inset: 0 0 auto 0; height: 60%; }
     .fin__before .fin__scrim { background: linear-gradient(to bottom, rgb(36 41 42 / .9) 0%, rgb(36 41 42 / .6) 36%, transparent 66%); }
     .fin__after .fin__scrim { width: auto; transform: none; background: linear-gradient(to top, rgb(238 240 238 / .97) 0%, rgb(238 240 238 / .8) 40%, rgb(238 240 238 / .25) 70%, transparent 100%); }
-    .fin__copy { left: var(--v-gutter); right: var(--v-gutter); max-width: none; bottom: auto; top: clamp(3.6rem, 8svh, 5rem); }
+    .fin__copy { left: var(--v-gutter); right: var(--v-gutter); max-width: none; bottom: auto; top: calc(var(--topbar-h) + clamp(1.6rem, 5svh, 3rem)); }
     .fin__after .fin__copy { top: auto; bottom: 5rem; left: var(--v-gutter); width: auto; padding-left: 0; transform: none; }
     .fin__copy .v-lede { margin-top: var(--v-3); font-size: var(--v-t-base); }
     .fin__copy .v-btn { margin-top: var(--v-5); }
@@ -249,6 +288,27 @@
 </head>
 <body>
 <div class="v-page">
+
+  <header class="topbar">
+    <a class="topbar__logo" href="#hero">Интерьерная <em>студия</em></a>
+    <nav class="topbar__nav" aria-label="Разделы сайта">
+      <a href="#prorab">Проект до работ</a>
+      <a href="#uborka">Хоумстейджинг</a>
+      <a href="#ceny">Услуги и цены</a>
+      <a href="#raschet">Контакты</a>
+    </nav>
+    <a class="topbar__tel" href="tel:+79620000000">+7 (962) 000-00-00</a>
+    <a class="v-btn topbar__cta" href="#raschet">Заказать</a>
+    <button class="topbar__burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
+  </header>
+  <nav class="topbar__drop" aria-label="Меню">
+    <a href="#prorab">Проект до работ</a>
+    <a href="#uborka">Хоумстейджинг</a>
+    <a href="#ceny">Услуги и цены</a>
+    <a href="#raschet">Контакты</a>
+    <a class="is-tel" href="tel:+79620000000">+7 (962) 000-00-00</a>
+    <a class="v-btn" href="#raschet">Заказать</a>
+  </nav>
 
   <span class="chrome__line" aria-hidden="true"></span>
   <div class="chrome__labels" aria-hidden="true"><span>Было</span><span>Стало</span></div>
@@ -448,6 +508,18 @@
     document.getElementById('raschet').setAttribute('data-v-span', '1.5');
   }
   Vibe.mount(document.querySelector('.v-page'));
+
+  // Шапка и бургер: выпадашка открывается/закрывается кнопкой, ссылка в ней закрывает меню,
+  // на десктопе после ресайза меню сбрасывается
+  (function () {
+    var burger = document.querySelector('.topbar__burger'), drop = document.querySelector('.topbar__drop');
+    var set = function (open) { burger.classList.toggle('is-open', open); drop.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', open); };
+    burger.addEventListener('click', function () { set(!drop.classList.contains('is-open')); });
+    Array.prototype.forEach.call(drop.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () { set(false); });
+    });
+    window.addEventListener('resize', function () { if (window.innerWidth > 860) set(false); });
+  })();
 
   // Фирменный ход: делитель «было / стало» и есть шапка. На первом экране он стоит на 42%
   // и по прокрутке уезжает к левому краю (комната «становится отремонтированной»), за один
